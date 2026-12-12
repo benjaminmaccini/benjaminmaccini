@@ -1,0 +1,10 @@
+*log
+
+pgcli/
+.config/zed/conversations*
+.config/zed/prompts*
+
+.claude/
+
+# Ignore any generated home.nix based on the system
+home.nix
