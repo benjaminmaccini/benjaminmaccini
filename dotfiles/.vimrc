@@ -46,34 +46,6 @@ set ignorecase
 set incsearch
 set smartcase
 
-" Fuzzy search
-set rtp+=/opt/homebrew/opt/fzf   " /usr/local/opt/fzf on Intel Macs
-
-function! s:OpenMatch(line) abort
-  let l:m = matchlist(a:line, '^\(.\{-}\):\(\d\+\):')
-  if empty(l:m) | return | endif
-  execute 'edit +' . l:m[2] . ' ' . fnameescape(l:m[1])
-  normal! zz
-endfunction
-
-function! FzfGrep() abort
-  if &filetype ==# 'netrw' | wincmd p | endif
-  let l:rg = 'rg --line-number --no-heading --color=always --smart-case'
-  call fzf#run({
-        \ 'source': 'true',
-        \ 'sink': function('s:OpenMatch'),
-        \ 'window': {'width': 0.9, 'height': 0.8},
-        \ 'options': [
-        \   '--ansi', '--disabled', '--delimiter', ':', '--prompt', 'rg> ',
-        \   '--bind', 'change:reload:sleep 0.1; [ -n {q} ] && ' . l:rg . ' {q} || true',
-        \   '--bind', 'ctrl-f:unbind(change)+change-prompt(fzf> )+enable-search+clear-query',
-        \   '--preview', 'bat --color=always --highlight-line {2} {1}',
-        \   '--preview-window', '+{2}-/2',
-        \ ]})
-endfunction
-nnoremap <silent> <leader>g :call FzfGrep()<CR>
-tnoremap <expr> <Esc> &filetype ==# 'fzf' ? "\<Esc>" : "\<C-\>\<C-N>"
-
 " llama.vim FIM completion (server: `make llama`, model Qwen2.5-Coder-0.5B)
 let g:llama_config = { 'endpoint_fim': 'http://127.0.0.1:8012/infill' }
 
